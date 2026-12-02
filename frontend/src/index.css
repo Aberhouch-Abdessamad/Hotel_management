@@ -1,0 +1,172 @@
+/*
+  LUXORA Design System
+  - Plus Jakarta Sans everywhere
+  - Deep navy / warm gold product palette (hospitality: quiet luxury, high legibility)
+  - Semantic color language shared by all status pills
+  - Light & dark via CSS variables, class-based switching on <html>
+*/
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary — deep navy ink */
+  --color-primary-50: #eef3f9;
+  --color-primary-100: #d6e2f0;
+  --color-primary-200: #adc5df;
+  --color-primary-300: #7ba1c7;
+  --color-primary-400: #4d7aa8;
+  --color-primary-500: #2f587f;
+  --color-primary-600: #1f4165;
+  --color-primary-700: #284a75;
+  --color-primary-800: #1f3a5f;
+  --color-primary-900: #172c48;
+  --color-primary-950: #07111e;
+
+  /* Accent — warm hospitality gold */
+  --color-accent-50: #fbf7ec;
+  --color-accent-100: #f5ecd2;
+  --color-accent-200: #ead7a5;
+  --color-accent-300: #dcbd6f;
+  --color-accent-400: #c8a24b;
+  --color-accent-500: #b08d3f;
+  --color-accent-600: #8f6f30;
+  --color-accent-700: #6e5626;
+  --color-accent-800: #4f3e1d;
+  --color-accent-900: #332715;
+
+  /* Neutral surfaces */
+  --color-sand-50: #faf9f6;
+  --color-sand-100: #f2f1ec;
+  --color-sand-200: #e4e2d9;
+  --color-sand-300: #cfccbf;
+
+  /* Semantic status language */
+  --color-ok-100: #d9f2e1;
+  --color-ok-300: #86d6a0;
+  --color-ok-500: #35a45c;
+  --color-ok-700: #1f6b3b;
+  --color-warn-100: #fdeacc;
+  --color-warn-300: #f5c66f;
+  --color-warn-500: #d99a1b;
+  --color-warn-700: #8a620f;
+  --color-danger-100: #fbdfe0;
+  --color-danger-300: #ef9a9c;
+  --color-danger-500: #d43d44;
+  --color-danger-700: #8f2126;
+  --color-info-100: #ddebf7;
+  --color-info-300: #9bc3e8;
+  --color-info-500: #3f7fc1;
+  --color-info-700: #25517f;
+
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 0.18);
+}
+
+@theme inline {
+  /* Semantic surface tokens, resolved per light/dark mode */
+  --color-page: var(--lx-page);
+  --color-surface: var(--lx-surface);
+  --color-raised: var(--lx-raised);
+  --color-line: var(--lx-line);
+  --color-ink: var(--lx-ink);
+  --color-muted: var(--lx-muted);
+  --color-subtle: var(--lx-subtle);
+}
+
+:root {
+  /* Chart series — validated categorical slots (light), fixed order. */
+  --lx-series-1: #257de0;
+  --lx-series-2: #f47230;
+  --lx-series-3: #00b894;
+  --lx-series-4: #6a4ce2;
+  --lx-grid: #eef0f3;
+  --lx-page: #f6f7f9;
+  --lx-surface: #ffffff;
+  --lx-raised: #f2f4f7;
+  --lx-line: #e5e7eb;
+  --lx-ink: #17202b;
+  --lx-muted: #5b6574;
+  --lx-subtle: #8a93a1;
+}
+
+.dark {
+  --lx-series-1: #338ced;
+  --lx-series-2: #e76624;
+  --lx-series-3: #00a888;
+  --lx-series-4: #9887ef;
+  --lx-grid: #222a33;
+  --lx-page: #0f1419;
+  --lx-surface: #161c23;
+  --lx-raised: #1d252e;
+  --lx-line: #29323c;
+  --lx-ink: #e8edf2;
+  --lx-muted: #a0aab6;
+  --lx-subtle: #6b7683;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply bg-page text-ink font-sans;
+  font-feature-settings: "ss01", "cv01";
+}
+
+::selection {
+  background: var(--color-primary-100);
+  color: var(--color-primary-950);
+}
+
+/* Quiet, readable scrollbars — operational tables first */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lx-line) transparent;
+}
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: var(--lx-line); border-radius: 8px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--lx-subtle); }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .lx-input {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-subtle
+      transition-colors focus:border-primary-500 focus:outline-none focus:ring-3 focus:ring-primary-500/15
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .lx-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .lx-panel {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .lx-tab {
+    @apply -mb-px whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-muted
+      transition-colors hover:text-ink aria-selected:border-primary-800 aria-selected:text-ink
+      dark:aria-selected:border-primary-300;
+  }
+}
+
+@keyframes lx-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: lx-fade-up 0.18s ease-out both; }
+
+@keyframes lx-scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in { animation: lx-scale-in 0.15s ease-out both; }
+
+/* Keyboard focus is always visible. */
+:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
